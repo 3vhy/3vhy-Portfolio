@@ -15,7 +15,7 @@ Where the sources disagree, the live site wins and the older value is noted. Quo
 | Field | Value | Source |
 |---|---|---|
 | Handle | `3vhy` | live |
-| Age | `16` | live (`age: 16`, shown as "Minecraft staff · 16"). **Q5: keep it public?** |
+| Age | `19` | **Confirmed by you (2026-12-13).** The live site says 16, which was a typo. Shown as "Minecraft staff · 19". |
 | Tagline | "Minecraft staff on 13 servers so far, from Helper all the way to Owner." | live |
 | Status | "Staffing on 1 server right now" | live (older repo said "Staffing on 3 servers right now") |
 | Availability line | "Open to new staff teams" | live, About window |
@@ -24,9 +24,9 @@ Where the sources disagree, the live site wins and the older value is noted. Quo
 | Theme color | `#1b1a35` | live |
 | Avatar | **None.** The live site uses a pixel-art sea-turtle sprite as the "About" app icon, and the older site was turtle-themed. No photo or real avatar exists. | live |
 
-### About text (live, exact)
+### About text (live, exact, with your age correction 16 → 19)
 
-> I'm **3vhy**, I'm 16 and I've been on staff teams across 13 Minecraft servers, starting out as a Helper and working my way up through Mod, Sr. Mod and Admin.
+> I'm **3vhy**, I'm 19 and I've been on staff teams across 13 Minecraft servers, starting out as a Helper and working my way up through Mod, Sr. Mod and Admin.
 >
 > Right now I moderate at **BreezeVanilla**. I've also owned **SoulVanilla** and helped out at **CrystalRoyale**.
 

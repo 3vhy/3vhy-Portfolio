@@ -142,7 +142,7 @@ A separate layout, not a squashed desktop:
 2. **Dates:** start/end (month + year, or just year) for each server, and when you started overall.
 3. **Figma:** option (a) upgrade the seat, or (b) the in-browser design board plus a lightweight Figma file?
 4. **Technical skills and GitHub.** Can I add a Technical group using the languages from your GitHub profile, and link `github.com/3vhy`? Did you also do plugin config, Discord bots, ticket handling or events on any server?
-5. **Age.** The live site shows "16". Keep it, or leave it out of the new site?
+5. ~~**Age.**~~ **Answered:** keep it and show 19 (16 on the live site was a typo).
 6. **Notification:** is "Open to new staff teams · Message me on Discord" OK?
 7. **Cloudflare Pages project name**, and is it direct-upload or git-connected?
 
