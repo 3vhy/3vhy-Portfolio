@@ -1,6 +1,6 @@
 # PLAN.md: 3vhy Golden Gate portfolio
 
-Status: **waiting for your approval**. Nothing is designed or coded yet.
+Status: **questions answered 2026-12-13** (see the decisions in CONTENT.md). Phase 1 runs as an in-browser design board (option b).
 
 ## 0. What I found
 

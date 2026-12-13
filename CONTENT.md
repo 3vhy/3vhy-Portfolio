@@ -10,6 +10,18 @@ Where the sources disagree, the live site wins and the older value is noted. Quo
 
 ---
 
+## Your decisions (2026-12-13)
+
+1. **"13"**: the site says **13 staff teams**. SoulVanilla stays in the list as the server you *owned*, so there are 14 entries in total.
+2. **Dates: "leave that alone"**: no dates and no "years active". The Experience timeline is ordered by rank, Helper → Owner, with no year markers. The `start`/`end` fields stay in CONTENT, empty, in case you ever want them.
+3. **Figma: not upgrading.** Phase 1 is done as an in-browser design board instead.
+4. **Technical skills + GitHub: yes.** The GitHub languages go in a Technical group, `github.com/3vhy` is linked, and plugin config, Discord bots, tickets and events are included as skills. *Delete any of these in CONTENT that aren't accurate.*
+5. **Age: 19.**
+6. **Deploy:** you upload the HTML file directly to Cloudflare Pages (no git connection).
+7. **Notification text:** you didn't answer, so the default is your existing wording, "Open to new staff teams".
+
+---
+
 ## Identity
 
 | Field | Value | Source |
@@ -78,7 +90,7 @@ The live site uses this rank grouping and these rank colors: Owner `#f2a600`, Ad
 
 ### Rank progression (career story)
 
-From the About text: **Helper → Mod → Sr. Mod → Admin**, plus **Owner** (SoulVanilla) and **Management** (MonkeyVanilla). **No dates exist anywhere**, so the order and years of these steps are TODO.
+From the About text: **Helper → Mod → Sr. Mod → Admin**, plus **Owner** (SoulVanilla) and **Management** (MonkeyVanilla). No dates, by your choice: the timeline tells the story in rank order.
 
 ---
 
@@ -89,7 +101,7 @@ From the About text: **Helper → Mod → Sr. Mod → Admin**, plus **Owner** (S
 - **14** roles held
 - Highest rank: **Owner**
 - **3** Admin roles
-- Years active / "Uptime": **TODO**
+- Years active / "Uptime": *not shown, by your choice.* "About This Portfolio" shows "Status: Online · Mod at BreezeVanilla" instead.
 
 ---
 
@@ -107,7 +119,7 @@ The live site shows "level x of 5" meters. They'll be dropped, as you asked.
 
 The older repo said "Mod and Sr. Mod on seven servers." The live "six" matches the data: 4 Mod + 2 Sr. Mod.
 
-**Technical group:** nothing on the portfolio. Your GitHub profile lists "Python, Java, JavaScript, TypeScript, HTML and CSS, SQL, Git, Bash, C++". That goes in only if you OK it (Q4). The brief mentions ticket handling, plugin config, Discord bot setup and community events, but **none of these appear anywhere in your content**, so they stay TODO until you confirm them.
+**Technical group:** nothing on the portfolio. Your GitHub profile lists "Python, Java, JavaScript, TypeScript, HTML and CSS, SQL, Git, Bash, C++". **Approved by you.** Plugin config, Discord bot setup, ticket handling and community events were also confirmed with a "yes", worded generically with no server attribution.
 
 ---
 
@@ -136,13 +148,9 @@ The older repo said "Mod and Sr. Mod on seven servers." The live "six" matches t
 
 ---
 
-## TODO: content I need from you
+## Remaining TODOs (all optional)
 
-1. **Dates for each server** (start and end month/year, or just year). The Experience timeline, year markers, "Uptime" and "years active" all depend on these.
-2. **Years active overall**, e.g. "since 2022".
-3. **Order of your rank progression**: which server was your first Helper role, and so on. Dates would answer this.
-4. **Per-server details** (optional, but they make Quick Look shine): IP or link if public, player count, 1–3 bullets on what you did, and any promotions *within* that server.
-5. **Technical skills** you actually did on staff: plugin config, Discord bots, tickets, events, anything else.
-6. **Notification banner text.** I propose "Open to new staff teams · Message me on Discord" (your existing wording).
-7. **Avatar.** Your call: the 3vhy monogram, your pixel turtle, or a real image you send me.
-8. **Trash → drama.txt joke.** I'll draft one and mark it in CONTENT for you to change.
+1. **Per-server details:** IP or link, player count, 1–3 bullets, and promotions within a server. Quick Look looks complete without them.
+2. **Avatar:** the 3vhy monogram is the default. Send an image if you'd like a real one.
+3. **Trash → drama.txt joke:** drafted by me and marked in CONTENT. Change it whenever you like.
+4. **Check the generic skills** (plugin config, Discord bots, tickets, events) and delete any that aren't true.
