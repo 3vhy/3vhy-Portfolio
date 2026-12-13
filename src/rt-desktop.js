@@ -123,7 +123,7 @@ const Dock = (() => {
   let el, bg, tip, btns = [], mx = -1e4, centers = [], amt, bounceY = {}, hoverI = -1, focusI = -1;
   const ids = [...DOCK_APPS, "trash"];
   function html() {
-    return `<div class="dock-bg glass glass--hero"></div>${DOCK_APPS.map(b).join("")}<span class="dock-sep" aria-hidden="true"></span>${b("trash")}<span class="tooltip glass" aria-hidden="true"></span>`;
+    return `<div class="dock-bg glass glass--hero"></div>${DOCK_APPS.map(b).join("")}<span class="dock-sep" aria-hidden="true"></span>${b("trash")}<span class="tooltip dock-tip glass" aria-hidden="true"></span>`;
   }
   const b = id => `<button class="dock-btn" data-dock="${id}" aria-label="${esc(APPS[id].name)}" tabindex="${id === DOCK_APPS[0] ? 0 : -1}">${appIcon(id)}<span class="dock-dot" aria-hidden="true"></span></button>`;
   function measure() { const r = el.getBoundingClientRect(); centers = btns.map(x => r.left + x.offsetLeft + x.offsetWidth / 2); }
@@ -614,7 +614,8 @@ const Spot = (() => {
     list.addEventListener("pointermove", e => { const r = e.target.closest(".sp-row"); if (r && +r.dataset.n !== act) { act = +r.dataset.n; $$(".sp-row", list).forEach(x => { const on = +x.dataset.n === act; x.classList.toggle("is-active", on); x.setAttribute("aria-selected", on); $(".hint", x).textContent = on ? "Open ↩" : (x.classList.contains("sp-top") ? "" : res[+x.dataset.n].sub); }); input.setAttribute("aria-activedescendant", "sp-" + act); } });
     list.addEventListener("click", e => { const r = e.target.closest(".sp-row"); if (r) run(res[+r.dataset.n]); });
     scrim.addEventListener("pointerdown", () => close());
-    sp = spring({ from: 0, to: 1, k: 420, c: 32, onUpdate: p => { el.style.opacity = Math.min(1, p * 1.4); el.style.transform = `translateX(-50%) scale(${0.96 + 0.04 * p})`; scrim.style.opacity = Math.min(1, p); } });
+    const E = el, Sc = scrim;
+    sp = spring({ from: 0, to: 1, k: 420, c: 32, onUpdate: p => { E.style.opacity = Math.min(1, p * 1.4); E.style.transform = `translateX(-50%) scale(${0.96 + 0.04 * p})`; Sc.style.opacity = Math.min(1, p); } });
     input.focus();
   }
   function close(refocus = true) {
@@ -632,7 +633,7 @@ const Spot = (() => {
 function notify() {
   if (session.get("notified")) return; session.set("notified", "1");
   const n = document.createElement("div"); n.className = "notif glass"; n.setAttribute("role", "status");
-  n.innerHTML = `<button class="notif-b" data-n="open" aria-label="${esc(CONTENT.notification.title)}: ${esc(CONTENT.notification.body)}. Open Contact.">${appIcon("about")}<div><b>${esc(CONTENT.notification.title)}</b><p>${esc(CONTENT.notification.body)}</p></div><time>now</time></button><button class="x glass" data-n="x" aria-label="Dismiss notification">${icon("x")}</button>`;
+  n.innerHTML = `<button class="notif-b" data-n="open">${appIcon("about")}<div><b>${esc(CONTENT.notification.title)}</b><p>${esc(CONTENT.notification.body)}<span class="sr-only"> Opens Contact.</span></p></div><time>now</time></button><button class="x glass" data-n="x" aria-label="Dismiss notification">${icon("x")}</button>`;
   (MODE === "mobile" ? $("#phone") : $("#desk")).appendChild(n);
   const sp = spring({ from: 1, to: 0, k: 230, c: 24, onUpdate: p => { n.style.transform = `translateX(${(p * 390).toFixed(1)}px)`; } });
   let t; const out = () => { clearTimeout(t); sp.to(1, null, () => n.remove()); };

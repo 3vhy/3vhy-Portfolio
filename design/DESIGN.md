@@ -60,6 +60,18 @@ Booting a new Mac at golden hour: silk ribbons of gold light over deep dusk, cal
 
 **Iteration 3** added the measured contrast pass and the mobile widget fix.
 
+## Iteration 4: Apple's macOS UI kit, used as a measuring tape
+
+The kit's own license (Apple Design Resources, sections 2A–2C) allows it only for mock-ups of Apple-platform apps. It forbids embedding it, or using it for website content. So nothing from it ships: no icons, symbols, wallpapers or artwork. Only numbers came across:
+- 14 px traffic lights, 9 px apart, 19 px inset;
+- a 52 px toolbar with 36 px glass capsules and 28 px buttons;
+- a capsule search field;
+- a 240 px sidebar with 24 px rows, radius 8, and 11 px bold section headers at 17/8;
+- the kit's rim plus 18/54 window shadow;
+- the "scroll edge" toolbar: a dense tint and a hairline in place of a drop shadow.
+
+The window radius stays at 14 px (the kit has 16) because the brief asks for 12–14.
+
 ## Still honest gaps
 
 - **Browsers:** only Chromium is available here. Safari and Firefox fallbacks will be tested by forcing features off in Chromium, plus your own spot-check.

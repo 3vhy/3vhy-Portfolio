@@ -99,12 +99,12 @@ function drawWall(gl, U, w, h, { time, mode, shift = [0, 0] }) {
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 const Wall = (() => {
-  let gl, U, cv, raf = 0, last = 0, scale = 0.7, slow = 0, on = false;
+  let gl, U, cv, raf = 0, last = 0, scale = 0.7, slow = 0, on = false, still = false;
   const t0 = performance.now();
   const shift = [0, 0], aim = [0, 0];
   const mode = { v: wpMode() === "sun" ? 1 : 0 };
   let modeS = null;
-  const time = () => rmOn() ? 14 : 14 + (performance.now() - t0) / 1000;
+  const time = () => rmOn() || still ? 14 : 14 + (performance.now() - t0) / 1000;
   function size() {
     if (!gl) return;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -118,11 +118,11 @@ const Wall = (() => {
     raf = requestAnimationFrame(loop);
     const dt = now - last; if (dt < 32) return;          // ~30 fps is plenty for a 60 s drift
     last = now;
-    if (dt > 55 && dt < 500) { if (++slow > 40 && scale > 0.45) { scale = 0.45; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    if (dt > 55 && dt < 500) { if (++slow > 40) { slow = 0; if (scale > 0.45) { scale = 0.45; size(); } else { still = true; stop(); return draw(); } } } else slow = Math.max(0, slow - 1);
     shift[0] += (aim[0] - shift[0]) * 0.06; shift[1] += (aim[1] - shift[1]) * 0.06;
     draw();
   }
-  function start() { if (!gl || raf || rmOn() || document.hidden) return draw(); last = 0; raf = requestAnimationFrame(loop); }
+  function start() { if (!gl || raf || still || document.hidden) return; if (rmOn()) return draw(); last = 0; raf = requestAnimationFrame(loop); }
   function stop() { cancelAnimationFrame(raf); raf = 0; }
   function init(c) {
     cv = c;
@@ -136,7 +136,14 @@ const Wall = (() => {
     addEventListener("resize", size);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
     addEventListener("pointermove", e => { if (rmOn() || e.pointerType !== "mouse") return; aim[0] = (e.clientX / innerWidth - 0.5) * -0.035; aim[1] = (e.clientY / innerHeight - 0.5) * 0.02; }, { passive: true });
-    size(); c.classList.add("is-on"); on = true; start();
+    // Software GL (no real GPU) or a slow GPU gets one still, low-resolution frame
+    // (redrawn only when the theme or accent changes) instead of an animation.
+    const ri = gl.getExtension("WEBGL_debug_renderer_info"), rn = ri ? String(gl.getParameter(ri.UNMASKED_RENDERER_WEBGL)) : "";
+    if (/swiftshader|llvmpipe|software|basic render/i.test(rn)) { still = true; scale = 0.4; }
+    if (/[?&]hq\b/.test(location.search)) { still = true; scale = 1; }   // ?hq: full-resolution still frame, used for screenshots
+    let t = performance.now(); size(); gl.finish(); t = performance.now() - t;     // size() draws a frame
+    if (!still && t > 14) { scale = 0.45; t = performance.now(); size(); gl.finish(); t = performance.now() - t; if (t > 14) still = true; }
+    c.classList.add("is-on"); on = true; start();
     return true;
   }
   function prefs() {
@@ -146,7 +153,7 @@ const Wall = (() => {
       modeS = modeS || spring({ from: mode.v, to: mode.v, k: 60, c: 15, onUpdate: v => { mode.v = Math.min(1, Math.max(0, v)); if (!raf) draw(); } });
       modeS.to(m);
     }
-    rmOn() ? (stop(), draw()) : start();
+    rmOn() || still ? (stop(), draw()) : start();
   }
   let thumbCache = null;
   function thumbs() {

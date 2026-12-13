@@ -1,6 +1,6 @@
 # PLAN.md: 3vhy Golden Gate portfolio
 
-Status: **questions answered 2026-12-13** (see the decisions in CONTENT.md). Phase 1 runs as an in-browser design board (option b).
+Status: **built 2026-12-13.** Phases 1–7 are done; see REPORT.md for sizes, scores, screenshots, TODOs and deploy steps. Phase 1 ran as an in-browser design board (option b), then took measurements from Apple's macOS UI kit as reference only.
 
 ## 0. What I found
 

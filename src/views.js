@@ -69,7 +69,7 @@ function winShell(id, { sidebar = "", toolbar = "", body = "", tl = [] } = {}) {
   return `<div class="win-clip">
     ${sidebar ? `<nav class="sidebar" aria-label="${esc(a.short)} sidebar"><div class="sb-top">${TL(tl)}</div><div class="sb-scroll" data-region="sidebar">${sidebar}</div></nav>` : ""}
     <div class="win-main">
-      <header class="toolbar" data-region="toolbar">${sidebar ? "" : TL(tl)}${toolbar || `<div class="tb-title tb-center" id="wt-${id}">${esc(a.name)}</div>`}</header>
+      <div class="toolbar" data-region="toolbar">${sidebar ? "" : TL(tl)}${toolbar || `<div class="tb-title tb-center" id="wt-${id}">${esc(a.name)}</div>`}</div>
       <div class="win-row" data-region="body">${body}</div>
     </div></div>${handles}`;
 }
@@ -168,13 +168,13 @@ function chapters() {
 }
 function experienceBody() {
   const C = chapters();
-  return `<div class="win-scroll" style="padding-top:0"><div class="tl-wrap"><div class="tl-intro"><h2>${esc(RANK_PATH)}</h2><p>${plural(STAFF_TEAMS, "staff team")}${OWNED.length ? ` and ${OWNED.length === 1 ? "one server" : OWNED.length + " servers"} of my own` : ""}.</p></div>
+  return `<div class="win-scroll" tabindex="0" style="padding-top:0"><div class="tl-wrap"><div class="tl-intro"><h2>${esc(RANK_PATH)}</h2><p>${plural(STAFF_TEAMS, "staff team")}${OWNED.length ? ` and ${OWNED.length === 1 ? "one server" : OWNED.length + " servers"} of my own` : ""}.</p></div>
     <ol class="timeline">${C.map(({ r, L }, i) => `<li class="ms${i === C.length - 1 ? " is-top" : ""}"><span class="node"></span>
       <div class="kicker">Chapter ${i + 1}</div><h3>${esc(r.name)}</h3><p>${r.id === "owner" ? "Owned" : esc(r.name) + " on"} ${esc(listJoin(L.map(s => s.name)))}.</p>
       <div class="servers">${L.map(s => `<span class="chip">${srv(s, "srv--sm")}${esc(s.name)}${s.status === "current" ? ' <span class="tag" style="color:var(--now)">NOW</span>' : s.note ? ` <span class="tag">${esc(s.note)}</span>` : ""}</span>`).join("")}</div></li>`).join("")}</ol></div></div>`;
 }
 function skillsBody() {
-  return `<div class="win-scroll" style="padding-top:0"><div class="skills">${CONTENT.skills.map(g => `<article class="skill-card"><h3>${icon(g.icon)}${esc(g.group)}</h3>
+  return `<div class="win-scroll" tabindex="0" style="padding-top:0"><div class="skills">${CONTENT.skills.map(g => `<article class="skill-card"><h3>${icon(g.icon)}${esc(g.group)}</h3>
     ${g.items.map(k => `<div class="skill"><b>${esc(k.name)}</b>${k.desc ? `<span>${esc(k.desc)}</span>` : ""}${k.tags ? `<div class="tags">${k.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}</div>`).join("")}</article>`).join("")}</div></div>`;
 }
 
@@ -234,7 +234,7 @@ const settingsBody = st => `<div class="win-scroll"><div class="pane" data-regio
 const trashBody = sel => `<div class="win-scroll" style="padding-top:0"><div class="files" role="listbox" aria-label="Trash">
   <div class="file" role="option" tabindex="0" aria-selected="${!!sel}" data-act="selfile" data-dbl="opendoc"><span class="doc-ico">${icon("file-text")}</span><span class="lbl">${esc(CONTENT.trash.file)}</span></div></div>
   <p class="secondary" style="margin:0 20px;font:var(--t-callout)">1 item · double-click or press Enter to open</p></div>`;
-const docBody = () => `<div class="win-scroll" style="padding-top:0"><div class="doc selectable">${esc(CONTENT.trash.text)}</div></div>`;
+const docBody = () => `<div class="win-scroll" tabindex="0" style="padding-top:0"><div class="doc selectable">${esc(CONTENT.trash.text)}</div></div>`;
 const sysinfoBody = () => `<div class="win-scroll" style="padding-top:0"><div class="sysinfo"><div class="avatar" aria-hidden="true">${MONO}</div>
   <h2>${esc(CONTENT.handle)}</h2><div class="secondary">Portfolio 27 “Golden Gate”</div>
   <dl><dt>Staff teams</dt><dd>${STAFF_TEAMS}</dd><dt>Highest rank</dt><dd>${esc(TOP_RANK.name)}</dd><dt>Active now</dt><dd>${esc(ACTIVE.map(s => s.name).join(", ") || "None")}</dd><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd><dt>File size</dt><dd data-fill="size">…</dd></dl>
@@ -243,7 +243,7 @@ const sysinfoBody = () => `<div class="win-scroll" style="padding-top:0"><div cl
 function helpBody(K) {
   const rows = [["Search (Spotlight)", `${K.mod}K`], ["Close window", `${K.mod}W · ${K.alt}W`], ["Minimize window", `${K.mod}M · ${K.alt}M`], ["Cycle through windows", `${K.mod}\` · ${K.alt}\``],
     ["Quick Look a server", "Space"], ["Move the selection", "Arrow keys"], ["Close menus, Spotlight, Quick Look", "Esc"], ["Move around the menu bar", `${K.ctrl}F2, then arrows`]];
-  return `<div class="win-scroll"><div class="pane"><p class="secondary" style="margin:0 0 12px">Some browsers keep ${K.mod}W, ${K.mod}M and ${K.mod}\` for themselves, so each also works with ${K.alt}.</p>
+  return `<div class="win-scroll" tabindex="0"><div class="pane"><p class="secondary" style="margin:0 0 12px">Some browsers keep ${K.mod}W, ${K.mod}M and ${K.mod}\` for themselves, so each also works with ${K.alt}.</p>
     <table class="keys"><tbody>${rows.map(([a, b]) => `<tr><td>${a}</td><td>${b.split(" · ").map(k => `<kbd>${esc(k)}</kbd>`).join(" or ")}</td></tr>`).join("")}</tbody></table></div></div>`;
 }
 

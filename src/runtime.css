@@ -132,8 +132,8 @@ kbd { font: 500 12px/1 var(--font); padding: 3px 6px; border-radius: 5px; backgr
 .dock { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .dock-bg { position: absolute; top: 0; bottom: 0; left: 0; right: 0; border-radius: var(--r-dock); z-index: -1; --glass-a: 44%; --glass-sh: var(--sh-dock); }
 .dock-btn { will-change: transform; }
-.dock .tooltip { position: fixed; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .12s; }
-.dock .tooltip.is-on { opacity: 1; }
+.dock-tip { position: fixed; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.dock-tip.is-on { opacity: 1; }
 
 /* Notification + toast */
 .notif { position: fixed; right: 12px; top: calc(var(--mb-h) + 10px); cursor: default; text-align: left; }

@@ -6,7 +6,7 @@ let MODE = null;
 const mApp = id => `<button class="m-app" data-mapp="${id}">${appIcon(id)}<span>${esc(APPS[id].short)}</span></button>`;
 function phoneHTML() {
   const max = Math.max(1, ...CONTENT.ranks.map(r => byRank(r.id).length));
-  return `<div class="m-home" id="m-home">
+  return `<main class="m-home" id="m-home">
     <div class="m-top"><span aria-hidden="true">${MONO}</span><span id="m-date"></span></div>
     <section class="m-widget glass" aria-labelledby="m-h"><div class="who"><div class="avatar" aria-hidden="true">${MONO}</div><div><h1 id="m-h" style="margin:0;font:var(--t-title2);letter-spacing:var(--tr-title2)">${esc(CONTENT.handle)}</h1><p>Minecraft staff · ${plural(STAFF_TEAMS, "staff team")}</p></div></div>
       <div class="row">${[[STAFF_TEAMS, "staff teams"], [TOP_RANK.name, "highest rank"], [ACTIVE.length, "active now"]].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
@@ -14,7 +14,7 @@ function phoneHTML() {
     <nav class="m-grid" aria-label="Apps">${["skills", "settings", "trash"].map(mApp).join("")}<button class="m-app" data-act="simple">${appIcon("doc")}<span>Simple View</span></button></nav>
     <section class="m-widget glass small" aria-label="Rank summary" style="margin-top:24px"><div style="display:flex;justify-content:space-between;font:600 13px/1 var(--font)"><span>Rank Summary</span><span class="secondary" style="font-weight:400">${plural(SERVERS.length, "role")}</span></div>
       ${[...CONTENT.ranks].reverse().map(r => `<div class="bar-row" style="--rk:${r.color}"><span>${esc(r.name)}</span><span class="bar"><i style="width:${byRank(r.id).length / max * 100}%"></i></span><span class="num secondary" style="text-align:right">${byRank(r.id).length}</span></div>`).join("")}</section>
-  </div>
+  </main>
   <nav class="m-dock glass" aria-label="Dock">${["about", "servers", "exp", "contact"].map(id => `<button data-mapp="${id}" aria-label="${esc(APPS[id].name)}">${appIcon(id)}</button>`).join("")}</nav>`;
 }
 const ios = (head, rows, foot = "") => `${head ? `<div class="ios-head">${esc(head)}</div>` : ""}<div class="ios-group">${rows.join("")}</div>${foot ? `<p class="ios-foot">${foot}</p>` : ""}`;
@@ -170,7 +170,7 @@ function setMode() {
 }
 function mountDesktop() {
   const desk = $("#desk"); desk.dataset.ready = 1;
-  desk.innerHTML = `<header class="menubar glass glass--hero" aria-label="Menu bar">${menubarHTML()}</header><div id="wins"></div><nav class="dock" aria-label="Dock"></nav>`;
+  desk.innerHTML = `<header class="menubar glass glass--hero" aria-label="Menu bar">${menubarHTML()}</header><main id="wins" aria-label="Windows"></main><nav class="dock" aria-label="Dock"></nav>`;
   wireMenubar($(".menubar", desk)); tickClock(); syncMenubar();
   Dock.mount($(".dock", desk));
   WM.init($("#wins", desk));
