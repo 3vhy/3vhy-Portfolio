@@ -1,0 +1,148 @@
+# CONTENT.md: every real piece of content, extracted
+
+**Sources, newest first**
+
+1. **Live site** `https://3vhy.live`, fetched 2026-12-13. This is a single-file Cloudflare Pages deploy whose source is **not in any of your repos**. I saved a byte-for-byte copy to `reference/live-2026-12-13.html` so it isn't lost.
+2. **`3vhy/3vhy-Portfolio` repo**, `public/content.json`. This is the older Netlify "turtle beach" version, superseded by the live site.
+3. **`3vhy/3vhy` repo**, your GitHub profile README. Its skills list is used only if you confirm it (see Q4).
+
+Where the sources disagree, the live site wins and the older value is noted. Quoted text is kept word for word. Anything not found in any source is marked **TODO** and nothing was invented.
+
+---
+
+## Identity
+
+| Field | Value | Source |
+|---|---|---|
+| Handle | `3vhy` | live |
+| Age | `16` | live (`age: 16`, shown as "Minecraft staff · 16"). **Q5: keep it public?** |
+| Tagline | "Minecraft staff on 13 servers so far, from Helper all the way to Owner." | live |
+| Status | "Staffing on 1 server right now" | live (older repo said "Staffing on 3 servers right now") |
+| Availability line | "Open to new staff teams" | live, About window |
+| Meta description | "3vhy — Minecraft staff on 13 servers so far, from Helper all the way to Owner." | live `<meta name="description">` |
+| Title | "3vhy — Minecraft Staff Portfolio" | live `<title>` |
+| Theme color | `#1b1a35` | live |
+| Avatar | **None.** The live site uses a pixel-art sea-turtle sprite as the "About" app icon, and the older site was turtle-themed. No photo or real avatar exists. | live |
+
+### About text (live, exact)
+
+> I'm **3vhy**, I'm 16 and I've been on staff teams across 13 Minecraft servers, starting out as a Helper and working my way up through Mod, Sr. Mod and Admin.
+>
+> Right now I moderate at **BreezeVanilla**. I've also owned **SoulVanilla** and helped out at **CrystalRoyale**.
+
+Older repo version, superseded:
+
+> I'm **3vhy**. I've been on staff teams across 14 Minecraft servers, starting out as a Helper and working my way up through Mod, Sr. Mod and Admin.
+> Right now I own **SoulVanilla**, moderate at **BreezeVanilla** and help out at **CrystalRoyale**.
+
+---
+
+## Servers: 14 entries in the data (see Q1 about "13")
+
+The live site lists **14 server entries**. It shows "13" because it counts *staff teams* and excludes **SoulVanilla**, which you owned: the code is `teams = SV.filter(s => !s.owned).length`. Order below is the live order.
+
+| # | Server | Role (exact) | Status | Note | IP / link | Players | Dates | What I did |
+|---|---|---|---|---|---|---|---|---|
+| 1 | BreezeVanilla | Mod | **Current** | | TODO | TODO | TODO | TODO |
+| 2 | SoulVanilla | Owner | Past · *owned server* | | TODO | TODO | TODO | TODO |
+| 3 | CrystalRoyale | Helper | Past | | TODO | TODO | TODO | TODO |
+| 4 | FrostSMP | Sr. Mod | Past | | TODO | TODO | TODO | TODO |
+| 5 | BonkMC | Mod | Past | | TODO | TODO | TODO | TODO |
+| 6 | VincentVanilla | Helper | Past | | TODO | TODO | TODO | TODO |
+| 7 | McDiscover | Admin | Past | | TODO | TODO | TODO | TODO |
+| 8 | BerryMC | Mod | Past | | TODO | TODO | TODO | TODO |
+| 9 | NightVanilla | Mod | Past | | TODO | TODO | TODO | TODO |
+| 10 | MonkeyVanilla | Media Manager & Staff Manager | Past | "Discontinued" | TODO | TODO | TODO | TODO |
+| 11 | TurtleSMP | Sr. Mod | Past | | TODO | TODO | TODO | TODO |
+| 12 | FrogDupe | Helper | Past | | TODO | TODO | TODO | TODO |
+| 13 | StarVanilla | Admin | Past | | TODO | TODO | TODO | TODO |
+| 14 | FruitVanilla | Admin | Past | | TODO | TODO | TODO | TODO |
+
+**Promotions within a server:** none recorded. Each server has exactly one role, so I won't draw a per-server "Helper → Mod → Admin" stepper unless you give me the real steps (see TODO list).
+
+**Server logos:** none exist. They'll be generated monograms.
+
+### Rank tally, derived from the table above
+
+| Rank | Count | Servers |
+|---|---|---|
+| Owner | 1 | SoulVanilla |
+| Admin | 3 | McDiscover, StarVanilla, FruitVanilla |
+| Sr. Mod | 2 | FrostSMP, TurtleSMP |
+| Mod | 4 | BreezeVanilla, BonkMC, BerryMC, NightVanilla |
+| Management | 1 | MonkeyVanilla (Media Manager & Staff Manager) |
+| Helper | 3 | CrystalRoyale, VincentVanilla, FrogDupe |
+| **Total** | **14 roles** | 13 staff teams + 1 owned server |
+
+The live site uses this rank grouping and these rank colors: Owner `#f2a600`, Admin `#ff453a`, Sr. Mod `#bf5af2`, Mod `#0a84ff`, Helper `#30c75a`, Management `#00b3ab`.
+
+### Rank progression (career story)
+
+From the About text: **Helper → Mod → Sr. Mod → Admin**, plus **Owner** (SoulVanilla) and **Management** (MonkeyVanilla). **No dates exist anywhere**, so the order and years of these steps are TODO.
+
+---
+
+## Stats (all real, derived from the data)
+
+- **13** staff teams
+- **1** active now (BreezeVanilla)
+- **14** roles held
+- Highest rank: **Owner**
+- **3** Admin roles
+- Years active / "Uptime": **TODO**
+
+---
+
+## Skills (live, exact descriptions)
+
+The live site shows "level x of 5" meters. They'll be dropped, as you asked.
+
+| Skill | Description (exact) | Proposed group |
+|---|---|---|
+| Moderation | "Mod and Sr. Mod on six servers." | Moderation |
+| Player support | "Helper on three servers." | Community |
+| Administration | "Admin on McDiscover, StarVanilla and FruitVanilla." | Leadership |
+| Running a server | "Owned SoulVanilla." | Leadership |
+| Staff & media management | "MM & SM at MonkeyVanilla." | Leadership |
+
+The older repo said "Mod and Sr. Mod on seven servers." The live "six" matches the data: 4 Mod + 2 Sr. Mod.
+
+**Technical group:** nothing on the portfolio. Your GitHub profile lists "Python, Java, JavaScript, TypeScript, HTML and CSS, SQL, Git, Bash, C++". That goes in only if you OK it (Q4). The brief mentions ticket handling, plugin config, Discord bot setup and community events, but **none of these appear anywhere in your content**, so they stay TODO until you confirm them.
+
+---
+
+## Contact
+
+| Method | Value | Source |
+|---|---|---|
+| Discord username | `3vhy` | live |
+| Discord user ID | `629533115496529923` | live |
+| Discord profile link | `https://discord.com/users/629533115496529923` | live |
+| Contact title | "Want me on your staff team?" | live |
+| Contact text | "Send me a message on Discord." | live |
+| Older contact text | "Want me on your staff team? Send me a message on Discord." | repo |
+| GitHub | `https://github.com/3vhy` (account exists, not linked on the portfolio) | repos. **Q4: link it?** |
+| Email | **None found.** No `mailto:` will be added unless you give one. | |
+| Other socials | **None found** | |
+
+---
+
+## Other copy worth keeping
+
+- Footer (live, exact): "© 2026 3vhy · Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Interface inspired by macOS 27 Golden Gate; not affiliated with Apple."
+- Live site idea comment: "VOICE: playful but professional; a desktop you can actually use, not a page about one."
+- Live notification and labels: "Message in a bottle" (contact notification title), "Right now" / "Previous servers" (server groups), "Trash is empty." (empty-trash notification).
+- **Testimonials: none exist.**
+
+---
+
+## TODO: content I need from you
+
+1. **Dates for each server** (start and end month/year, or just year). The Experience timeline, year markers, "Uptime" and "years active" all depend on these.
+2. **Years active overall**, e.g. "since 2022".
+3. **Order of your rank progression**: which server was your first Helper role, and so on. Dates would answer this.
+4. **Per-server details** (optional, but they make Quick Look shine): IP or link if public, player count, 1–3 bullets on what you did, and any promotions *within* that server.
+5. **Technical skills** you actually did on staff: plugin config, Discord bots, tickets, events, anything else.
+6. **Notification banner text.** I propose "Open to new staff teams · Message me on Discord" (your existing wording).
+7. **Avatar.** Your call: the 3vhy monogram, your pixel turtle, or a real image you send me.
+8. **Trash → drama.txt joke.** I'll draft one and mark it in CONTENT for you to change.
